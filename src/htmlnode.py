@@ -1,5 +1,5 @@
 class HTMLNode():
-    def __init__(self, tag = None, value = None, children = None, props = None) -> None:
+    def __init__(self, tag: str | None = None, value: str | None = None, children: list['HTMLNode'] | None = None, props: dict[str:str] | None = None) -> None:
         self.tag = tag
         self.value = value
         self.children = children
@@ -19,10 +19,10 @@ class HTMLNode():
         return f"HTMLNode(\ntag: {self.tag}\nvalue: {self.value}\nchildren: {self.children}\nprops: {self.props_to_html()})"
 
 class LeafNode(HTMLNode):
-    def __init__(self, tag, value, props = None):
+    def __init__(self, tag: str, value: str, props: dict[str: str] | None = None) -> None:
         super().__init__(tag = tag, value = value, props = props)
 
-    def to_html(self):
+    def to_html(self) -> str:
         if self.value is None:
             raise ValueError("No value in leaf node")
         if self.tag is None:
@@ -30,10 +30,10 @@ class LeafNode(HTMLNode):
         return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"
 
 class ParentNode(HTMLNode):
-    def __init__(self, tag, children, props = None):
+    def __init__(self, tag: str, children: list[HTMLNode], props: dict[str: str] | None = None) -> None:
         super().__init__(tag = tag, children = children, props = props)
 
-    def to_html(self):
+    def to_html(self) -> str:
         if self.tag is None:
             raise ValueError("No tag in parent node")
         if self.children is None: 
