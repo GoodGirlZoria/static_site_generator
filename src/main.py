@@ -1,12 +1,9 @@
-from textnode import *
-from textprocessing import *
+from startup import *
+from website import generate_page
 
 def main():
-    dummy = TextNode("This is some anchor text", TextType.LINK, "https://www.boot.dev")
-    print(dummy)
-    node = TextNode("This is **some fucked shit_", TextType.PLAIN)
-    result = split_nodes_delimiter([node], "**", TextType.BOLD)
-    print(result)
+    setup_public()
+    generate_page('content/index.md', 'template.html', 'public/index.html')
 
 if __name__ == "__main__":
     main()

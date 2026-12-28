@@ -1,4 +1,5 @@
 import unittest
+from constants import *
 from textnode import *
 
 

@@ -1,13 +1,5 @@
-from enum import Enum
+from constants import *
 from htmlnode import *
-
-class TextType(Enum):
-    PLAIN = None
-    BOLD = "b"
-    ITALIC = "i"
-    CODE = "code"
-    LINK = "a"
-    IMAGE = "img"
 
 class TextNode:
     def __init__(self, text: str, text_type: TextType, url: str = None) -> None:

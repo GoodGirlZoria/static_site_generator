@@ -1,9 +1,10 @@
 import unittest
+from constants import *
 from textnode import *
 from textprocessing import *
 
 
-class TestTextNode(unittest.TestCase):
+class TestTextProcessing(unittest.TestCase):
     def test_front_and_back(self):
         node = TextNode("This is text with a `code block` word", TextType.PLAIN)
         new_nodes = split_nodes_delimiter([node], "`", TextType.CODE)
