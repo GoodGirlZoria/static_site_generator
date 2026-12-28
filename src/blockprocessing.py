@@ -69,7 +69,7 @@ def block_tagger(text: str) -> tuple[str, str]:
     if type == BlockType.QUOTE:
         new_text = text.lstrip(">")
         new_text = new_text.strip()
-        new_text = re.sub(r"\n> +", "\n", new_text)
+        new_text = re.sub(r"\n>", "\n", new_text)
         tag = "blockquote"
     if type == BlockType.CODE:
         new_text = text.removeprefix("```\n")
