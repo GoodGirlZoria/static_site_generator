@@ -1,4 +1,9 @@
 public/
+src/test_blockprocessing.py
+src/test_htmlnode.py
+src/test_textnode.py
+src/test_textprocessing.py
+src/test_website.py
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
