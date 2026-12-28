@@ -21,9 +21,9 @@ def text_node_to_html_node(text_node: TextNode) -> LeafNode:
     if text_node.text_type == TextType.IMAGE:
         if text_node.url is None:
             raise ValueError("image without source")
-        return LeafNode(text_node.text_type, "", {"src": text_node.url, "alt": text_node.text})
+        return LeafNode(text_node.text_type.value, "", {"src": text_node.url, "alt": text_node.text})
     if text_node.text_type == TextType.LINK:
         if text_node.url is None:
             raise ValueError("link without URL")
-        return LeafNode(text_node.text_type, text_node.text, {"href": text_node.url})
+        return LeafNode(text_node.text_type.value, text_node.text, {"href": text_node.url})
     return LeafNode(text_node.text_type.value, text_node.text)

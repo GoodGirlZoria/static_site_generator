@@ -40,7 +40,7 @@ class ParentNode(HTMLNode):
             raise ValueError("No tag in parent node")
         if self.children is None: 
             raise ValueError("Childless parent node")
-        result = f"<{self.tag}{self.props_to_html()}>"
+        result = f"\n<{self.tag}{self.props_to_html()}>"
         for child in self.children:
             result += child.to_html()
         result += f"</{self.tag}>"
